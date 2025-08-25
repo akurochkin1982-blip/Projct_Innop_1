@@ -237,7 +237,7 @@ class App(tk.Tk):
         self.orders_tree.bind("<Double-1>", lambda e: self.view_order_details())
 
     def create_analysis_tab(self):
-        """Создает содержимое вкладки анализа."""
+        """Создает содержимое вкладки аналитики."""
         analysis_frame = ttk.Frame(self.analysis_frame)
         analysis_frame.pack(fill="both", expand=True, padx=10, pady=10)
         
@@ -386,6 +386,7 @@ class App(tk.Tk):
                     if self.db.update_customer(customer_id, new_name, new_email, new_phone, new_address):
                         messagebox.showinfo("Успех", "Данные клиента обновлены")
                         self.load_customers()
+                        self.load_orders()
                         self.update_comboboxes()  # Обновляем выпадающие списки
                         edit_window.destroy()
                     else:
@@ -413,6 +414,7 @@ class App(tk.Tk):
                     messagebox.showinfo("Успех", "Клиент удален")
                     self.update_comboboxes()  # Обновляем выпадающие списки
                     self.load_customers()
+
                 else:
                     messagebox.showerror("Ошибка", "Не удалось удалить клиента")
         except Exception as e:
@@ -848,7 +850,6 @@ class App(tk.Tk):
     def sort_treeview(self, tree, col, reverse):
         """Сортирует данные в Treeview."""
         data = [(tree.set(item, col), item) for item in tree.get_children('')]
-        # data.sort(key=lambda x: self.try_convert(x[0]), reverse=reverse)
         data.sort(reverse=reverse)
 
         for index, (val, item) in enumerate(data):

@@ -338,8 +338,7 @@ class Database:
                     "INSERT INTO order_items (order_id, product_id, quantity) VALUES (?, ?, ?)",
                     (order_id, product_id, quantity)
                 )
-            
-            # Завершаем транзакцию
+
             self.conn.commit()
             return order_id
         except sqlite3.Error as e:
@@ -653,7 +652,7 @@ class Database:
 
     def import_from_csv(self, table_name: str, filename: str) -> Tuple[bool, str]:
         """
-        Импортирует данные из CSV файла в таблицу.
+        Импортирует данные о клиентах или товарах из CSV файла в таблицу.
 
         Parameters
         ----------
