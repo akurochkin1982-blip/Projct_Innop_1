@@ -3,3 +3,4 @@
 matplotlib==3.10.5
 networkx==3.5
 pandas==2.3.2
+pip install sphinx numpydoc
